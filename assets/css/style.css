@@ -37,13 +37,20 @@
         --fw-regular: 400;
         /* font family */
         --ff-poppins: "Poppins";
+
+        --fs-body: var(--fs-16);
+        --fs-button: var(--fs-16);
     }
 
     body {
         font-family: var(--ff-poppins), Arial, Helvetica, sans-serif;
         font-weight: var(--fw-regular);
-        font-size: var(--fs-16);
+        font-size: var(--fs-body);
         line-height: 1.5;
+    }
+
+    button {
+        font: inherit;
     }
 }
 
@@ -64,7 +71,7 @@
         --color-text: var(--color-grey-800);
         --color-bg: var(--color-white);
         --color-button-text: var(--color-white-100);
-        --color-button-bg: var(--color-bg);
+        --color-button-bg: var(--color-black);
     }
 }
 
@@ -82,5 +89,116 @@
     h1,
     p {
         margin: 0;
+    }
+
+    img,
+    svg {
+        display: block;
+        width: 100%;
+    }
+
+    button {
+        margin: 0;
+        padding: 0;
+        border: none;
+        outline: none;
+    }
+}
+
+@layer main {
+    main {
+        max-width: 120rem;
+        background: var(--color-bg);
+    }
+
+    .product-section {
+        --fs-title: var(--fs-40);
+        --fs-text: var(--fs-16);
+        --fs-price: var(--fs-20);
+        --color-price: var(--color-black);
+        --color-text: var(--color-grey-800);
+
+        /* text-align: center; */
+        margin-block: 4rem 7rem;
+
+        .title {
+            font-size: var(--fs-title);
+            font-weight: var(--fw-semibold);
+            color: var(--color-heading);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: var(--color-text);
+            width: 50ch;
+            margin-inline: auto;
+        }
+    }
+
+    .card-container {
+        margin-block: 12rem;
+        display: flex;
+        justify-content: center;
+    }
+
+    .card {
+        width: 23rem;
+        height: 20rem;
+        background: var(--color-light-blue);
+        border-radius: 1rem;
+        position: relative;
+
+        .image {
+            width: 20rem;
+            position: absolute;
+            top: -5rem;
+            left: 50%;
+            transform: translate(-50%);
+        }
+
+        .cart-button {
+            position: absolute;
+            right: 1.75rem;
+            bottom: -1.75rem;
+            padding: 0.75rem;
+            border-radius: 50%;
+            background-color: var(--color-button-bg);
+        }
+
+        .description {
+            position: absolute;
+            bottom: -5rem;
+
+            .price {
+                font-size: var(--fs-price);
+                font-weight: var(--fw-medium);
+                color: var(--color-price);
+                margin-bottom: 2px;
+            }
+
+            .text {
+                font-size: var(--fs-text);
+                color: var(--color-text);
+                margin-bottom: 4px;
+            }
+            .stars {
+                display: flex;
+                width: fit-content;
+                gap: 2px;
+            }
+        }
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        /* background: black; */
+        background-image: url(../images/card-bg-pattern-2.svg);
+        background-position: center;
     }
 }
