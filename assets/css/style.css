@@ -134,12 +134,27 @@
             width: 50ch;
             margin-inline: auto;
         }
+
+        .button {
+            display: block;
+            margin-inline: auto;
+            font-size: var(--fs-button);
+            font-weight: var(--fw-medium);
+            color: var(--color-button-text);
+            background: var(--color-button-bg);
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+        }
     }
 
     .card-container {
+        width: 76rem;
         margin-block: 12rem;
+        margin-inline: auto;
         display: flex;
-        justify-content: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        row-gap: 16rem;
     }
 
     .card {
@@ -148,6 +163,18 @@
         background: var(--color-light-blue);
         border-radius: 1rem;
         position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            /* background: black; */
+            background-image: url(../images/card-bg-pattern-2.svg);
+            background-position: center;
+        }
 
         .image {
             width: 20rem;
@@ -190,15 +217,43 @@
         }
     }
 
-    .card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 100%;
-        width: 100%;
-        /* background: black; */
-        background-image: url(../images/card-bg-pattern-2.svg);
-        background-position: center;
+    .card:nth-of-type(2) {
+        background: var(--color-pale-orange);
+
+        &::before {
+            background-image: url(../images/card-bg-pattern-3.svg);
+        }
+    }
+
+    .card:nth-of-type(3) {
+        background: var(--color-yellowish-white);
+
+        &::before {
+            background-image: url(../images/card-bg-pattern.svg);
+        }
+    }
+
+    .card:nth-of-type(4) {
+        background: var(--color-cream);
+
+        &::before {
+            background-image: url(../images/card-bg-pattern-4.svg);
+        }
+    }
+
+    .card:nth-of-type(5) {
+        background: var(--color-light-cyan);
+
+        &::before {
+            background-image: url(../images/card-bg-pattern-1.svg);
+        }
+    }
+
+    .card:nth-of-type(6) {
+        background: var(--color-light-pink);
+
+        &::before {
+            background-image: url(../images/card-bg-pattern-5.svg);
+        }
     }
 }
