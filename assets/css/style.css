@@ -24,3 +24,63 @@
         src: url("../fonts/poppins-v24-latin-600.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
     }
 }
+
+@layer typography {
+    :root {
+        /* font size */
+        --fs-40: 2.5rem;
+        --fs-20: 1.25rem;
+        --fs-16: 1rem;
+        /* font weight */
+        --fw-semibold: 600;
+        --fw-medium: 500;
+        --fw-regular: 400;
+        /* font family */
+        --ff-poppins: "Poppins";
+    }
+
+    body {
+        font-family: var(--ff-poppins), Arial, Helvetica, sans-serif;
+        font-weight: var(--fw-regular);
+        font-size: var(--fs-16);
+        line-height: 1.5;
+    }
+}
+
+@layer color {
+    :root {
+        --color-black: #141817;
+        --color-grey-800: #3d4944;
+        --color-white: #ffffff;
+        --color-white-100: #f4fdf9;
+        --color-yellowish-white: #f8ffe3;
+        --color-pale-orange: #ffefe3;
+        --color-cream: #fffbd6;
+        --color-light-blue: #ddf6ff;
+        --color-light-cyan: #e3fff3;
+        --color-light-pink: #ffe3e4;
+
+        --color-heading: var(--color-black);
+        --color-text: var(--color-grey-800);
+        --color-bg: var(--color-white);
+        --color-button-text: var(--color-white-100);
+        --color-button-bg: var(--color-bg);
+    }
+}
+
+@layer base {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+    }
+
+    h1,
+    p {
+        margin: 0;
+    }
+}
